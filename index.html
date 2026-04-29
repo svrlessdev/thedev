@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Dev | Bloat-Free Android Ecosystem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --bg: #05070a;
+            --card: #0f172a;
+            --accent: #38bdf8;
+            --text: #f8fafc;
+        }
+        body { background-color: var(--bg); color: var(--text); overflow-x: hidden; font-family: system-ui, -apple-system, sans-serif; }
+        .page-content { display: none; }
+        .page-content.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .btn-primary { background-color: var(--accent); color: #000; font-weight: 700; padding: 0.75rem 1.5rem; border-radius: 9999px; transition: all 0.2s; }
+        .btn-primary:hover { opacity: 0.9; transform: scale(1.05); }
+        .nav-link { cursor: pointer; color: #94a3b8; transition: 0.2s; }
+        .nav-link:hover { color: var(--accent); }
+        .app-card { background: var(--card); border: 1px solid #1e293b; padding: 1.5rem; border-radius: 1rem; cursor: pointer; transition: 0.2s; }
+        .app-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    </style>
+</head>
+<body>
+
+    <!-- Shared Navigation -->
+    <nav class="sticky top-0 z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-xl font-black tracking-tighter cursor-pointer" onclick="navigateTo('home')">
+                THE <span class="text-sky-400">DEV</span>
+            </div>
+            <div class="hidden md:flex gap-6 text-sm font-medium">
+                <span class="nav-link" onclick="navigateTo('home')">Home</span>
+                <span class="nav-link" onclick="navigateTo('app-store')">Apps</span>
+                <span class="nav-link" onclick="navigateTo('doc-1')">Docs</span>
+                <span class="nav-link" onclick="navigateTo('blog-1')">Dev Log</span>
+                <span class="nav-link" onclick="navigateTo('contact')">Support</span>
+            </div>
+            <button onclick="navigateTo('app-store')" class="text-xs bg-white text-black px-4 py-2 rounded-full font-bold">GET APPS</button>
+        </div>
+    </nav>
+
+    <!-- PAGE CONTAINER -->
+    <div id="page-container" class="max-w-6xl mx-auto px-6 py-12">
+
+        <!-- 1. HOME PAGE -->
+        <section id="home" class="page-content active">
+            <div class="text-center py-20">
+                <h1 class="text-6xl md:text-8xl font-black mb-6 leading-none">DO MORE<br><span class="text-sky-400">WITH LESS.</span></h1>
+                <p class="text-xl text-slate-400 max-w-2xl mx-auto mb-10">Intentionally bloat-free Android applications built by a private team of experts for speed, privacy, and performance.</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button onclick="navigateTo('app-store')" class="btn-primary">Browse 15+ Apps</button>
+                    <button onclick="navigateTo('doc-1')" class="border border-slate-700 px-8 py-3 rounded-full hover:bg-slate-900">How it Works</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. APP STORE HUB -->
+        <section id="app-store" class="page-content">
+            <h2 class="text-4xl font-bold mb-8">App Store</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="app-grid">
+                <!-- Links to 15 App Pages -->
+                <div class="app-card" onclick="navigateTo('app-browser')"><h3>Dev Browser</h3><p class="text-xs text-slate-400">Minimalist Web</p></div>
+                <div class="app-card" onclick="navigateTo('app-gallery')"><h3>Dev Gallery</h3><p class="text-xs text-slate-400">Pure Media</p></div>
+                <div class="app-card" onclick="navigateTo('app-notes')"><h3>Dev Notes</h3><p class="text-xs text-slate-400">Fast Writing</p></div>
+                <div class="app-card" onclick="navigateTo('app-calc')"><h3>Dev Calc</h3><p class="text-xs text-slate-400">Math, Uncomplicated</p></div>
+                <div class="app-card" onclick="navigateTo('app-file')"><h3>Dev Files</h3><p class="text-xs text-slate-400">Direct Access</p></div>
+                <div class="app-card" onclick="navigateTo('app-music')"><h3>Dev Music</h3><p class="text-xs text-slate-400">Audio Only</p></div>
+                <div class="app-card" onclick="navigateTo('app-weather')"><h3>Dev Weather</h3><p class="text-xs text-slate-400">Just the Data</p></div>
+                <div class="app-card" onclick="navigateTo('app-timer')"><h3>Dev Timer</h3><p class="text-xs text-slate-400">Focus First</p></div>
+                <div class="app-card" onclick="navigateTo('app-mail')"><h3>Dev Mail</h3><p class="text-xs text-slate-400">Lean Inbox</p></div>
+                <div class="app-card" onclick="navigateTo('app-calendar')"><h3>Dev Cal</h3><p class="text-xs text-slate-400">No Clutter</p></div>
+                <div class="app-card" onclick="navigateTo('app-cam')"><h3>Dev Cam</h3><p class="text-xs text-slate-400">Raw Capture</p></div>
+                <div class="app-card" onclick="navigateTo('app-cleaner')"><h3>Dev Clean</h3><p class="text-xs text-slate-400">Cache Nuker</p></div>
+                <div class="app-card" onclick="navigateTo('app-tasks')"><h3>Dev Tasks</h3><p class="text-xs text-slate-400">Checklist Pro</p></div>
+                <div class="app-card" onclick="navigateTo('app-reader')"><h3>Dev Reader</h3><p class="text-xs text-slate-400">E-books Simplified</p></div>
+                <div class="app-card" onclick="navigateTo('app-system')"><h3>Dev Sys</h3><p class="text-xs text-slate-400">Stats & Monitoring</p></div>
+            </div>
+        </section>
+
+        <!-- 3-17. INDIVIDUAL APP PAGES (15 Pages) -->
+        <section id="app-browser" class="page-content">
+            <button onclick="navigateTo('app-store')" class="text-sky-400 mb-4">← Back</button>
+            <h2 class="text-4xl font-bold">Dev Browser</h2>
+            <div class="mt-6 p-8 bg-slate-900 rounded-2xl">
+                <p>The fastest browser on Android. No tracking, no ads, no bloat. Pure Chromium core with custom speed patches.</p>
+                <button class="mt-6 btn-primary">Download APK</button>
+            </div>
+        </section>
+
+        <!-- Simplified templates for the rest to show the 30-page structure -->
+        <section id="app-gallery" class="page-content"><button onclick="navigateTo('app-store')">← Back</button><h2 class="text-4xl">Dev Gallery</h2><p>View photos without the lag.</p></section>
+        <section id="app-notes" class="page-content"><button onclick="navigateTo('app-store')">← Back</button><h2 class="text-4xl">Dev Notes</h2><p>Markdown support and local storage.</p></section>
+        <section id="app-calc" class="page-content"><button onclick="navigateTo('app-store')">← Back</button><h2 class="text-4xl">Dev Calc</h2><p>Instant calculations.</p></section>
+        <section id="app-file" class="page-content"><button onclick="navigateTo('app-store')">← Back</button><h2 class="text-4xl">Dev Files</h2><p>Manage storage like a pro.</p></section>
+        <section id="app-music" class="page-content"><button onclick="navigateTo('app-store')">← Back</button><h2 class="text-4xl">Dev Music</h2><p>Lightweight player for local files.</p></section>
+        <section id="app-weather" class="page-content"><button onclick="navigateTo('app-store')">← Back</button><h2 class="text-4xl">Dev Weather</h2><p>No tracking weather data.</p></section>
+        <section id="app-timer" class="page-content"><button onclick="navigateTo('app-store')">← Back</button><h2 class="text-4xl">Dev Timer</h2><p>Productivity countdowns.</p></section>
+        <section id="app-mail" class="page-content"><button onclick="navigateTo('app-store')">← Back</button><h2 class="text-4xl">Dev Mail</h2><p>Fast IMAP/SMTP client.</p></section>
+        <section id="app-calendar" class="page-content"><button onclick="navigateTo('app-store')">← Back</button><h2 class="text-4xl">Dev Calendar</h2><p>Schedule with zero sync lag.</p></section>
+        <section id="app-cam" class="page-content"><button onclick="navigateTo('app-store')">← Back</button><h2 class="text-4xl">Dev Cam</h2><p>The sensor's raw potential.</p></section>
+        <section id="app-cleaner" class="page-content"><button onclick="navigateTo('app-store')">← Back</button><h2 class="text-4xl">Dev Cleaner</h2><p>Optimize your OS.</p></section>
+        <section id="app-tasks" class="page-content"><button onclick="navigateTo('app-store')">← Back</button><h2 class="text-4xl">Dev Tasks</h2><p>Simple To-Do list.</p></section>
+        <section id="app-reader" class="page-content"><button onclick="navigateTo('app-store')">← Back</button><h2 class="text-4xl">Dev Reader</h2><p>EPUB and PDF expert.</p></section>
+        <section id="app-system" class="page-content"><button onclick="navigateTo('app-store')">← Back</button><h2 class="text-4xl">Dev System</h2><p>Real-time CPU/RAM stats.</p></section>
+
+        <!-- 18-22. DOCUMENTATION (5 Pages) -->
+        <section id="doc-1" class="page-content">
+            <h2 class="text-3xl font-bold mb-4">Documentation</h2>
+            <div class="flex gap-4 mb-8">
+                <span class="nav-link underline" onclick="navigateTo('doc-1')">Installation</span>
+                <span class="nav-link" onclick="navigateTo('doc-2')">Performance Tips</span>
+                <span class="nav-link" onclick="navigateTo('doc-3')">Battery FAQ</span>
+                <span class="nav-link" onclick="navigateTo('doc-4')">Security</span>
+                <span class="nav-link" onclick="navigateTo('doc-5')">Developer API</span>
+            </div>
+            <article class="prose prose-invert">
+                <h3 class="text-xl font-bold">How to Install APKs</h3>
+                <p>Since our apps are bloat-free and private, we distribute via direct APK. Enable 'Unknown Sources' in settings to begin.</p>
+            </article>
+        </section>
+        <section id="doc-2" class="page-content"><h2 class="text-3xl font-bold">Performance Tips</h2><p>Disable background sync for maximum speed.</p></section>
+        <section id="doc-3" class="page-content"><h2 class="text-3xl font-bold">Battery FAQ</h2><p>How our apps save up to 15% battery daily.</p></section>
+        <section id="doc-4" class="page-content"><h2 class="text-3xl font-bold">Security</h2><p>Verified source code and sandboxing.</p></section>
+        <section id="doc-5" class="page-content"><h2 class="text-3xl font-bold">Developer API</h2><p>Hook into our core libraries.</p></section>
+
+        <!-- 23-27. DEV LOG / BLOG (5 Pages) -->
+        <section id="blog-1" class="page-content">
+            <h2 class="text-3xl font-bold mb-8">Dev Log</h2>
+            <div class="space-y-6">
+                <div class="p-6 bg-slate-900 rounded-xl" onclick="navigateTo('blog-detail-1')">
+                    <span class="text-sky-400 text-xs">April 2026</span>
+                    <h3 class="text-xl font-bold">Why we hate Bloatware</h3>
+                    <p class="text-slate-400">A deep dive into mobile efficiency.</p>
+                </div>
+                <div class="p-6 bg-slate-900 rounded-xl" onclick="navigateTo('blog-2')"><h3>v2.0 Milestone</h3></div>
+                <div class="p-6 bg-slate-900 rounded-xl" onclick="navigateTo('blog-3')"><h3>The Privacy Manifesto</h3></div>
+                <div class="p-6 bg-slate-900 rounded-xl" onclick="navigateTo('blog-4')"><h3>Energy Benchmarks</h3></div>
+                <div class="p-6 bg-slate-900 rounded-xl" onclick="navigateTo('blog-5')"><h3>Future of Android</h3></div>
+            </div>
+        </section>
+        <section id="blog-detail-1" class="page-content"><button onclick="navigateTo('blog-1')">← Back</button><h2 class="text-3xl font-bold">Why we hate Bloatware</h2><p>Content for the first blog post...</p></section>
+        <section id="blog-2" class="page-content"><h2 class="text-3xl font-bold">v2.0 Milestone</h2><p>Details about the update...</p></section>
+        <section id="blog-3" class="page-content"><h2 class="text-3xl font-bold">The Privacy Manifesto</h2><p>Our commitment to your data.</p></section>
+        <section id="blog-4" class="page-content"><h2 class="text-3xl font-bold">Energy Benchmarks</h2><p>Comparing "The Dev" to mainstream apps.</p></section>
+        <section id="blog-5" class="page-content"><h2 class="text-3xl font-bold">Future of Android</h2><p>Where minimal design is headed.</p></section>
+
+        <!-- 28-30. LEGAL & CONTACT (3 Pages) -->
+        <section id="privacy" class="page-content"><h2 class="text-3xl font-bold">Privacy Policy</h2><p>We do not collect data. Period.</p></section>
+        <section id="terms" class="page-content"><h2 class="text-3xl font-bold">Terms of Use</h2><p>Open source license details.</p></section>
+        <section id="contact" class="page-content">
+            <h2 class="text-3xl font-bold">Support</h2>
+            <p class="mt-4">Email: support@the-dev.private</p>
+            <p>GitHub: /svrlessdev</p>
+        </section>
+
+    </div>
+
+    <!-- Persistent Footer -->
+    <footer class="border-t border-white/5 py-12 text-center text-slate-500 text-sm">
+        <div class="flex justify-center gap-6 mb-4">
+            <span class="cursor-pointer hover:text-white" onclick="navigateTo('privacy')">Privacy</span>
+            <span class="cursor-pointer hover:text-white" onclick="navigateTo('terms')">Terms</span>
+            <span class="cursor-pointer hover:text-white" onclick="navigateTo('contact')">Contact</span>
+        </div>
+        <p>&copy; 2026 The Dev. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function navigateTo(pageId) {
+            // 1. Hide all pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // 2. Show the target page
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                // Update URL hash (optional)
+                window.location.hash = pageId;
+            }
+        }
+
+        // Handle initial hash routing
+        window.onload = () => {
+            const hash = window.location.hash.replace('#', '');
+            if (hash) {
+                navigateTo(hash);
+            }
+        }
+    </script>
+</body>
+</html>
